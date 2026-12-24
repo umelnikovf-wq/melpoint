@@ -119,8 +119,8 @@
   // Экраны приложения стоят дугой и поворачиваются за курсором; работы наклоняются
   if (fine.matches && !calm.matches) {
     const cy = $('.cy'), sc = $('.screens');
-    cy.addEventListener('pointermove', e => sc.style.setProperty('--turn', ((e.clientX / innerWidth - .5) * -9).toFixed(2) + 'deg'), { passive: true });
-    cy.addEventListener('pointerleave', () => sc.style.setProperty('--turn', '0deg'));
+    if (cy) cy.addEventListener('pointermove', e => sc.style.setProperty('--turn', ((e.clientX / innerWidth - .5) * -9).toFixed(2) + 'deg'), { passive: true });
+    if (cy) cy.addEventListener('pointerleave', () => sc.style.setProperty('--turn', '0deg'));
     $$('.work').forEach(a => {
       a.addEventListener('pointermove', e => { const b = a.getBoundingClientRect(); a.style.setProperty('--rx', ((e.clientY - b.top) / b.height - .5) * -10 + 'deg'); a.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 12 + 'deg'); }, { passive: true });
       a.addEventListener('pointerleave', () => { a.style.setProperty('--rx', '0deg'); a.style.setProperty('--ry', '0deg'); });
@@ -139,7 +139,7 @@
   }
 
   // Текущий раздел в меню
-  const links = $$('.top nav a'), secs = links.map(a => $(a.getAttribute('href')));
+  const links = $$('.top nav a[href^="#"]'), secs = links.map(a => $(a.getAttribute('href')));
   const mark = () => {
     let k = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; });
     if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) k = secs.length - 1;
